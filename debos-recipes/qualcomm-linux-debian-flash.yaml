@@ -472,6 +472,27 @@ actions:
     "cdt_filename" "cdt_vision_kit.bin"
     "dtb" "qcom/qcs6490-rb3gen2.dtb"
 )}}
+{{- $boards = append $boards (dict
+    "name" "qcs6490-thundercomm-rubikpi3"
+    "soc_id" "qcs6490"
+    "ptool_platforms" (list "qcs6490-thundercomm-rubikpi3/ufs")
+    "boot_binaries_download" (dict
+        "description" "QCM6490 boot binaries"
+        "url" "https://softwarecenter.qualcomm.com/nexus/generic/product/chip/tech-package/QCM6490_bootbinaries.1.0/qcm6490_bootbinaries.1.0-test-device-public/00135/QCM6490_bootbinaries.zip"
+        "name" "qcm6490_boot-binaries"
+        "filename" "qcm6490_boot-binaries.zip"
+        "sha256sum" "43549a7dce32134f81706fd2d0e3550a655563ccdd708d11b89480281485003e"
+    )
+    "cdt_download" (dict
+        "description" "RubikPi3 CDT"
+        "url" "https://github.com/rubikpi-ai/boot-assets/archive/refs/tags/r1.0_00114.0.zip"
+        "name" "qcs6490-thundercomm-rubikpi3_cdt"
+        "filename" "qcs6490-thundercomm-rubikpi3_cdt.zip"
+        "sha256sum" "47e04836338966a8cd4db6d4a68abe27718f6d236c8627c657e61d6f4c0b7d40"
+    )
+    "cdt_filename" "boot-assets-r1.0_00114.0/RubikPi3_CDT.bin"
+    "dtb" "qcom/qcs6490-thundercomm-rubikpi3.dtb"
+)}}
 {{- end }}
 {{- if eq $build_qcs8300 "true" }}
 {{- $boards = append $boards (dict
@@ -856,6 +877,7 @@ actions:
       # strip top directories
       mv "build/${board_name}_boot-binaries/unpack"/*/* \
           "build/${board_name}_boot-binaries"
+      rm -f "build/${board_name}_boot-binaries/unpack"/*/.gitattributes
       rmdir -v "build/${board_name}_boot-binaries/unpack"/* \
           "build/${board_name}_boot-binaries/unpack"
       # some silicon families ship part of their boot binaries, e.g. the
